@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nuestros atletas — Powerlifting Cantabria</title>
+<meta name="description" content="Fichas de los atletas de Powerlifting Cantabria: categorías, mejores marcas en sentadilla, press banca y peso muerto, y medallas.">
+<meta name="theme-color" content="#000000">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Nuestros atletas — Powerlifting Cantabria">
+<meta property="og:description" content="Fichas de los atletas de Powerlifting Cantabria: categorías, mejores marcas en sentadilla, press banca y peso muerto, y medallas.">
+<meta property="og:locale" content="es_ES">
+<link rel="icon" href="assets/img/icono-32.png" sizes="32x32">
+<link rel="apple-touch-icon" href="assets/img/icono-180.png">
+<meta property="og:image" content="assets/img/og.jpg">
+<link rel="preload" href="assets/fonts/big-shoulders-display-latin-900-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/css/estilos.css">
+<script src="assets/js/app.js" defer></script>
+</head>
+<body data-pagina="atletas">
+<main id="contenido">
+<header class="cabeza-pagina"><div class="envoltura">
+<h1>Nuestros atletas</h1>
+<p class="entradilla">Todos los atletas que han competido con el club en campeonatos oficiales. Abre una ficha para ver sus mejores marcas y su historial.</p>
+</div></header>
+<section class="bloque" style="padding-top:2rem" aria-label="Listado de atletas"><div class="envoltura">
+  <form class="filtros" role="search" onsubmit="return false">
+    <div class="campo campo-ancho"><label for="f-nombre">Buscar atleta</label><input id="f-nombre" type="search" placeholder="Nombre o apellido" autocomplete="off"></div>
+    <div class="campo"><label for="f-sexo">Sexo</label><select id="f-sexo"><option value="">Todos</option><option value="F">Femenino</option><option value="M">Masculino</option></select></div>
+    <div class="campo"><label for="f-peso">Categoría de peso</label><select id="f-peso"></select></div>
+    <div class="campo"><label for="f-edad">Categoría de edad</label><select id="f-edad"></select></div>
+    <div class="campo"><label for="f-temp">Temporada</label><select id="f-temp"></select></div>
+    <div class="campo"><label for="f-logro">Resultados</label><select id="f-logro"><option value="">Todos</option><option value="podio">Con podio</option><option value="nacional">Podio nacional</option><option value="campeon">Campeones de España</option><option value="internacional">Internacionales</option><option value="record">Con récord de España</option></select></div>
+    <div class="campo"><label for="f-orden">Ordenar por</label><select id="f-orden"><option value="nombre">Nombre</option><option value="total">Mejor total (puntos GL)</option><option value="podios">Podios</option><option value="reciente">Competición más reciente</option></select></div>
+    <button type="button" class="limpiar" id="f-limpiar">Quitar filtros</button>
+  </form>
+  <p class="recuento" id="recuento" aria-live="polite"></p>
+  <ul class="rejilla-atletas" id="lista-atletas"></ul>
+  <p class="peque secundario" style="margin-top:1rem">La categoría de peso es la de su última competición. La de edad se calcula con el año de nacimiento según el reglamento IPF (sub-junior hasta 18 años, junior de 19 a 23, máster desde 40).</p>
+</div></section>
+</main>
+</body>
+</html>

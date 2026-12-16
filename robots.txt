@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://powerliftingcantabria.github.io/sitemap.xml

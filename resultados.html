@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Resultados y competiciones — Powerlifting Cantabria</title>
+<meta name="description" content="Archivo histórico de resultados de Powerlifting Cantabria con filtros por año, campeonato, atleta y categoría, y enlace a las actas de la AEP.">
+<meta name="theme-color" content="#000000">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Resultados y competiciones — Powerlifting Cantabria">
+<meta property="og:description" content="Archivo histórico de resultados de Powerlifting Cantabria con filtros por año, campeonato, atleta y categoría, y enlace a las actas de la AEP.">
+<meta property="og:locale" content="es_ES">
+<link rel="icon" href="assets/img/icono-32.png" sizes="32x32">
+<link rel="apple-touch-icon" href="assets/img/icono-180.png">
+<meta property="og:image" content="assets/img/og.jpg">
+<link rel="preload" href="assets/fonts/big-shoulders-display-latin-900-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/css/estilos.css">
+<script src="assets/js/app.js" defer></script>
+</head>
+<body data-pagina="resultados">
+<main id="contenido">
+<header class="cabeza-pagina"><div class="envoltura">
+<h1>Resultados</h1>
+<p class="entradilla">Archivo de todas las participaciones del club desde 2023. Cada campeonato enlaza con su acta oficial en la web de la AEP.</p>
+</div></header>
+<section class="bloque" style="padding-top:2rem" aria-label="Archivo de resultados"><div class="envoltura">
+  <form class="filtros" role="search" onsubmit="return false">
+    <div class="campo"><label for="r-anio">Año</label><select id="r-anio"></select></div>
+    <div class="campo campo-ancho"><label for="r-comp">Campeonato</label><select id="r-comp"></select></div>
+    <div class="campo"><label for="r-nivel">Nivel</label><select id="r-nivel"></select></div>
+    <div class="campo campo-ancho"><label for="r-atleta">Atleta</label><input id="r-atleta" type="search" placeholder="Nombre o apellido" autocomplete="off"></div>
+    <div class="campo"><label for="r-sexo">Sexo</label><select id="r-sexo"><option value="">Todos</option><option value="F">Femenino</option><option value="M">Masculino</option></select></div>
+    <div class="campo"><label for="r-peso">Categoría de peso</label><select id="r-peso"></select></div>
+    <div class="campo"><label for="r-div">División</label><select id="r-div"></select></div>
+    <div class="campo"><label for="r-orden">Ordenar por</label><select id="r-orden"><option value="fecha:-1">Más recientes</option><option value="fecha:1">Más antiguos</option><option value="total:-1">Mayor total</option><option value="gl:-1">Más puntos GL</option><option value="pos:1">Mejor puesto</option></select></div>
+    <label class="campo" style="flex-direction:row;align-items:center;gap:.5rem;min-height:46px"><input type="checkbox" id="r-podio" style="width:1.2rem;min-height:0"> Solo podios</label>
+    <button type="button" class="limpiar" id="r-limpiar">Quitar filtros</button>
+  </form>
+  <p class="recuento" id="r-recuento" aria-live="polite"></p>
+  <div id="r-tabla"></div>
+  <div class="mas" id="r-mas"></div>
+  <p class="peque secundario" style="margin-top:1.5rem">Marcas en kilos. AEP-1: campeonatos nacionales. AEP-2: regionales y clasificatorios. AEP-3: iniciación. EPF: Federación Europea. Cuando el acta no permite saber qué intentos fueron nulos, se muestra solo el total. Consulta las <a href="fuentes.html">fuentes y el método</a>.</p>
+</div></section>
+</main>
+</body>
+</html>

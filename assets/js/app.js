@@ -8,7 +8,7 @@
   const PAGINAS = [
     ['index.html', 'Inicio'], ['equipo.html', 'El equipo'], ['atletas.html', 'Atletas'],
     ['palmares.html', 'Palmarés'], ['resultados.html', 'Resultados'], ['galeria.html', 'Galería'],
-    ['noticias.html', 'Noticias'], ['empieza.html', 'Empieza aquí'], ['contacto.html', 'Contacto']
+    ['noticias.html', 'Noticias'], ['contacto.html', 'Contacto'], ['empieza.html', '¿Qué es el powerlifting?']
   ];
   const pagina = document.body.dataset.pagina || '';
   const actual = (location.pathname.split('/').pop() || 'index.html');
@@ -22,7 +22,7 @@
         <span>Powerlifting<small>Cantabria</small></span></a>
       <button class="boton-menu" aria-expanded="false" aria-controls="menu">Menú</button>
       <nav class="menu" id="menu" aria-label="Principal"><ul>
-        ${PAGINAS.map(([u, t]) => `<li><a href="${u}"${(u === actual || (u === 'atletas.html' && actual === 'atleta.html')) ? ' aria-current="page"' : ''}>${t}</a></li>`).join('')}
+        ${PAGINAS.map(([u, t]) => `<li${u === 'empieza.html' ? ' class="menu-destacado"' : ''}><a href="${u}"${(u === actual || (u === 'atletas.html' && actual === 'atleta.html')) ? ' aria-current="page"' : ''}>${t}</a></li>`).join('')}
       </ul></nav></div>`;
     document.body.prepend(h);
     const salto = document.createElement('a');

@@ -383,7 +383,7 @@
     let repo = club.repositorio_github || '';
     const host = location.hostname;
     if (!repo && host.endsWith('.github.io')) repo = host.split('.')[0] + '/' + host;
-    if (!repo) return [];
+    if (!repo) repo = 'powerliftingcantabria/powerliftingcantabria.github.io';
     try {
       const r = await fetch(`https://api.github.com/repos/${repo}/contents/assets/img/galeria`);
       if (!r.ok) return [];

@@ -108,11 +108,16 @@ Un atleta aparece en la web cuando tiene al menos un resultado en `resultados.cs
 
 ## 6. Añadir fotos a la galería
 
-1. Reduce las fotos a 1600 píxeles de lado mayor y guárdalas en JPG (menos de 400 KB). Puedes usar https://squoosh.app (gratis, en el navegador).
-2. Súbelas a `assets/img/galeria/`.
-3. Añade una fila por foto en `data/galeria.csv`:
-   `archivo` (nombre del archivo), `titulo` (descripción breve, sirve también para personas ciegas), `fecha`, `competicion_id` (opcional), `autor` (quién la hizo) y `autorizada` (`si`).
-   Solo se publican las fotos con `autorizada` = `si`.
+La galería se rellena sola: muestra todas las fotos que haya en la carpeta `assets/img/galeria` del repositorio. No hace falta tocar ningún CSV.
+
+1. Reduce las fotos a unos 1600 píxeles de lado mayor y guárdalas en JPG (menos de 400 KB). Puedes usar https://squoosh.app, que es gratis y funciona en el navegador y en el móvil.
+2. Ponles nombre con este formato: `AAAA-MM-DD_descripcion-con-guiones.jpg`. Por ejemplo, `2026-11-29_podio-elena-absoluto-ferrol.jpg`. La fecha sirve para ordenarlas por temporada y la descripción se convierte en el pie de foto («Podio elena absoluto ferrol»).
+3. En GitHub entra en `assets` → `img` → `galeria`, pulsa **Add file → Upload files**, arrastra las fotos y pulsa **Commit changes**. Desde el móvil funciona igual, en el navegador.
+4. En uno o dos minutos aparecen en la web.
+
+Opcional: si quieres un pie de foto más cuidado o el nombre del fotógrafo, añade una fila en `data/galeria.csv` con `archivo` (nombre exacto), `titulo`, `fecha`, `competicion_id`, `autor` y `autorizada` = `si`. Para ocultar una foto sin borrarla, ponla con `autorizada` = `no`.
+
+Sube solo fotos para las que tengas permiso del autor y de las personas que aparecen.
 
 **Foto de portada**: sube una foto horizontal de competición con el nombre `portada.jpg` a `assets/img/`. Si no existe, la portada muestra el dibujo de las tres luces de juez.
 

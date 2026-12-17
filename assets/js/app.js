@@ -258,7 +258,8 @@
     const hitos = [
       ...rs.filter(r => tituloCampeon(r) && r.pos === 1).map(r => [r.fecha, 'Título', `${tituloCampeon(r)}, ${r.categoria_peso} kg`, r.temporada]),
       ...rs.filter(r => r.C.nivel === 'EPF').map(r => [r.fecha, 'Internacional', `${r.pos ? r.pos + '.º' : ''} en el ${r.C.nombre}`, r.temporada]),
-      ...d.logros.filter(l => l.atleta_id === id && l.tipo === 'record').map(l => [l.fecha, 'Récord', l.titulo, l.fecha.slice(0, 4)])
+      ...d.logros.filter(l => l.atleta_id === id && l.tipo === 'record').map(l => [l.fecha, 'Récord', l.titulo, l.fecha.slice(0, 4)]),
+      ...d.logros.filter(l => l.atleta_id === id && l.tipo === 'medalla' && l.verificado === 'si').map(l => [l.fecha, d.C[l.competicion_id] && d.C[l.competicion_id].nivel === 'EPF' ? 'Internacional' : 'Medalla', l.titulo, l.fecha.slice(0, 4)])
     ].sort((x, y) => y[0].localeCompare(x[0]));
     cont.innerHTML = `
       <header class="cabeza-pagina"><div class="envoltura">
@@ -324,6 +325,7 @@
     const ind = [
       ...R.filter(r => (r.C.nivel === 'AEP-1' || r.C.nivel === 'EPF') && esPodio(r)).map(r => ({ f: r.fecha, t: r.C.nivel === 'EPF' ? 'internacional' : 'nacional', txt: r.pos === 1 && tituloCampeon(r) ? tituloCampeon(r) : `${r.pos}.º en el ${r.C.nombre}`, a: r.A, extra: `${r.categoria_peso} kg, ${kg(r.T)} kg de total` , r })),
       ...logros.filter(l => l.tipo === 'record' && l.verificado === 'si').map(l => ({ f: l.fecha, t: 'record', txt: l.titulo, a: d.A[l.atleta_id], extra: l.detalle, fuente: l.fuente })),
+      ...logros.filter(l => l.tipo === 'medalla' && l.verificado === 'si').map(l => ({ f: l.fecha, t: d.C[l.competicion_id] && d.C[l.competicion_id].nivel === 'EPF' ? 'internacional' : 'nacional', txt: l.titulo, a: d.A[l.atleta_id], extra: l.detalle, fuente: l.fuente })),
       ...R.filter(r => (r.C.nivel === 'AEP-2' || r.C.nivel === 'AEP-3') && r.pos === 1).map(r => ({ f: r.fecha, t: r.C.nivel === 'AEP-2' ? 'regional' : 'iniciacion', txt: `1.º en ${r.categoria_peso} kg, ${r.C.nombre}`, a: r.A, extra: `${kg(r.T)} kg de total`, r }))
     ];
     const etiqueta = { nacional: 'Nacional', internacional: 'Internacional', record: 'Récord', regional: 'Regional', iniciacion: 'Iniciación', equipo: 'Por clubes' };

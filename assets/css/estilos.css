@@ -177,7 +177,7 @@ table.resultados{width:100%;border-collapse:collapse;font-variant-numeric:tabula
 .resultados tbody tr:hover{background:rgba(26,38,45,.6)}
 .resultados .comp a{font-weight:600;text-decoration:none}
 .resultados .comp a:hover{text-decoration:underline}
-.resultados .sub{display:block;color:var(--bruma);font-size:.82rem}
+.resultados .sub{display:flex;flex-wrap:wrap;align-items:center;gap:.3rem .5rem;color:var(--bruma);font-size:.82rem;margin-top:.15rem}
 .nivel{display:inline-block;font-size:.75rem;font-weight:700;padding:.1rem .4rem;border-radius:3px;border:1px solid var(--junta);color:var(--bruma);white-space:nowrap}
 .nivel.n-AEP-1{border-color:var(--magnesio);color:var(--magnesio)}
 .nivel.n-EPF{background:var(--rojo);border-color:var(--rojo);color:#fff}
@@ -186,15 +186,16 @@ table.resultados{width:100%;border-collapse:collapse;font-variant-numeric:tabula
   .tabla-envoltura{border:0;border-radius:0}
   table.resultados thead{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
   table.resultados,table.resultados tbody,table.resultados tr,table.resultados td{display:block;width:100%}
-  table.resultados tr{display:grid;grid-template-columns:auto repeat(3,minmax(0,1fr)) auto;gap:.25rem .8rem;padding:1rem 0;border-bottom:1px solid var(--junta)}
-  table.resultados td{border:0;padding:0;text-align:left!important}
-  table.resultados td.pos{grid-column:1;grid-row:1/span 4;align-self:start}
-  table.resultados td.total{grid-column:5;grid-row:1;font-family:var(--display);font-size:1.6rem;line-height:1;text-align:right!important}
-  table.resultados td.atl{grid-column:2/5;font-weight:600}
-  table.resultados td.comp,table.resultados td.cat{grid-column:2/6}
+  table.resultados tr{display:flex;flex-wrap:wrap;align-items:baseline;gap:.3rem 1.1rem;position:relative;padding:1rem 0 1rem 3rem;border-bottom:1px solid var(--junta)}
+  table.resultados td{border:0;padding:0;text-align:left!important;width:auto}
+  table.resultados td.pos{position:absolute;left:0;top:1rem}
+  table.resultados td.total{position:absolute;right:0;top:.95rem;font-family:var(--display);font-size:1.6rem;line-height:1;white-space:nowrap}
+  table.resultados td.atl,table.resultados td.comp,table.resultados td.cat{flex:0 0 100%}
+  table.resultados td.atl{font-weight:600;padding-right:5.5rem;min-height:1.9rem}
+  table.resultados td.atl+td.comp{padding-right:0}
+  table.resultados td.pos+td.comp{padding-right:5.5rem;min-height:1.9rem}
   table.resultados td.cat{color:var(--bruma);font-size:.88rem}
-  table.resultados td.mov{font-size:.92rem;color:var(--bruma)}
-  table.resultados td.m-s{grid-column:2}table.resultados td.m-b{grid-column:3}table.resultados td.m-d{grid-column:4}
+  table.resultados td.mov{flex:0 0 auto;font-size:.92rem;color:var(--bruma);white-space:nowrap;margin-top:.2rem}
   table.resultados td.mov::before{content:attr(data-et) " ";font-weight:600;color:var(--magnesio)}
   table.resultados td.vacia{display:none}
   .resultados tbody tr:hover{background:none}

@@ -375,12 +375,37 @@
     pinta();
   };
 
+  /* Galería: muestra las fotos de data/galeria.csv y, además, todas las que se suban
+     a la carpeta assets/img/galeria del repositorio de GitHub (se leen solas). */
+  async function fotosCarpeta(club) {
+    let repo = club.repositorio_github || '';
+    const host = location.hostname;
+    if (!repo && host.endsWith('.github.io')) repo = host.split('.')[0] + '/' + host;
+    if (!repo) return [];
+    try {
+      const r = await fetch(`https://api.github.com/repos/${repo}/contents/assets/img/galeria`);
+      if (!r.ok) return [];
+      return (await r.json()).filter(f => f.type === 'file' && /\.(jpe?g|png|webp)$/i.test(f.name)).map(f => f.name);
+    } catch (e) { return []; }
+  }
+  function datosDeNombre(nombre) {
+    const base = nombre.replace(/\.[^.]+$/, '');
+    const m = base.match(/^(\d{4}-\d{2}-\d{2}|\d{4})[_ -]*(.*)$/);
+    const fecha = m ? m[1] : '';
+    let titulo = (m ? m[2] : base).replace(/[_-]+/g, ' ').trim();
+    titulo = titulo ? titulo[0].toUpperCase() + titulo.slice(1) : 'Powerlifting Cantabria';
+    return { archivo: nombre, titulo, fecha, autor: '', autorizada: 'si' };
+  }
   PAG.galeria = async d => {
-    const fotos = d.galeria.filter(g => g.archivo && g.autorizada === 'si');
     const el = q('#galeria');
+    const delCSV = d.galeria.filter(g => g.archivo && g.autorizada === 'si');
+    const ocultas = new Set(d.galeria.filter(g => g.autorizada === 'no').map(g => g.archivo));
+    const yaEstan = new Set(d.galeria.map(g => g.archivo));
+    const auto = (await fotosCarpeta(d.club)).filter(n => !yaEstan.has(n) && !ocultas.has(n)).map(datosDeNombre);
+    const fotos = [...delCSV, ...auto];
     if (!fotos.length) { el.innerHTML = `<div class="vacio"><p>Todavía no hay fotografías publicadas. Muy pronto añadiremos imágenes de competiciones, podios y entrenamientos del equipo.</p></div>`; return; }
-    const temps = [...new Set(fotos.map(f => (f.fecha || '').slice(0, 4)).filter(Boolean))].sort().reverse();
-    el.innerHTML = temps.map(t => `<h2>${t}</h2><ul class="galeria">${fotos.filter(f => f.fecha.startsWith(t)).map(f => `<li><figure style="margin:0"><button type="button" data-src="assets/img/galeria/${esc(f.archivo)}" data-alt="${esc(f.titulo)}"><img src="assets/img/galeria/${esc(f.archivo)}" alt="${esc(f.titulo)}" loading="lazy"></button><figcaption>${esc(f.titulo)}${f.autor ? `. Foto: ${esc(f.autor)}` : ''}</figcaption></figure></li>`).join('')}</ul>`).join('');
+    const grupos = [...new Set(fotos.map(f => (f.fecha || '').slice(0, 4) || 'Otras'))].sort().reverse();
+    el.innerHTML = grupos.map(t => `<h2>${esc(t)}</h2><ul class="galeria">${fotos.filter(f => ((f.fecha || '').slice(0, 4) || 'Otras') === t).sort((a, b) => (b.fecha || '').localeCompare(a.fecha || '')).map(f => `<li><figure style="margin:0"><button type="button" data-src="assets/img/galeria/${esc(f.archivo)}" data-alt="${esc(f.titulo)}"><img src="assets/img/galeria/${esc(f.archivo)}" alt="${esc(f.titulo)}" loading="lazy"></button><figcaption>${esc(f.titulo)}${f.autor ? `. Foto: ${esc(f.autor)}` : ''}</figcaption></figure></li>`).join('')}</ul>`).join('');
     const visor = document.createElement('div'); visor.className = 'visor'; visor.setAttribute('role', 'dialog'); visor.setAttribute('aria-modal', 'true'); visor.setAttribute('aria-label', 'Foto ampliada');
     visor.innerHTML = '<button type="button" class="boton boton-lleno">Cerrar</button><img alt="">'; document.body.append(visor);
     let origen = null;

@@ -87,7 +87,7 @@ fecha,temporada,competicion_id,atleta_id,sexo,categoria_peso,division,categoria_
 2025-07-05,2025,2025-por-el-norte,angela-mora-kornausenko,F,-69,Open,Sub-junior,9,64.94,95,37.5,107.5,240,51.52,Acta AEP,
 2025-07-05,2025,2025-por-el-norte,angela-rada-tejero,F,-57,Open,Junior,DQ,56.76,,,,,,,Sin total válido (nulo en press banca).
 2025-07-05,2025,2025-por-el-norte,celia-gonzalez-fernandez,F,-63,Open,Open,6,60.48,87.5,50,115,252.5,56.76,Acta AEP,
-2025-07-05,2025,2025-por-el-norte,cristina-santamaria-benezo,F,-69,Open,Junior,4,66.52,120,52.5,130,302.5,64,Acta AEP,
+2025-07-05,2025,2025-por-el-norte,cristina-santamaria-menezo,F,-69,Open,Junior,4,66.52,120,52.5,130,302.5,64,Acta AEP,
 2025-07-05,2025,2025-por-el-norte,kira-garcia-herrera,F,-63,Open,Junior,3,62.34,102.5,72.5,147.5,322.5,71.04,Acta AEP,
 2025-07-05,2025,2025-por-el-norte,laura-cagigas-gomez,F,-52,Open,Open,2,50.92,85,40,105,230,59.15,Acta AEP,
 2025-07-05,2025,2025-por-el-norte,laura-martinez-benavides,F,-63,Open,Open,5,61.44,95,62.5,115,272.5,60.61,Acta AEP,
@@ -112,7 +112,7 @@ fecha,temporada,competicion_id,atleta_id,sexo,categoria_peso,division,categoria_
 2025-10-26,2025,2025-young-ambition,javier-redero-garcia,M,-93,Open,,6,91.4,190,125,232.5,547.5,72.24,Acta AEP,
 2025-10-26,2025,2025-young-ambition,ruben-tobia-aguado,M,-93,Open,Open,8,92.1,180,115,230,525,69.01,Acta AEP,
 2025-11-28,2025,2025-epf-europeo-junior,elena-del-pueyo-lopez,F,-52,Junior,Junior,3,51.5,142.5,82.5,167.5,392.5,,OpenPowerlifting,"Bronce europeo. Sentadilla 142,5 y total 392,5: récords de España Junior en -52 kg."
-2025-12-06,2025,2025-euskal-herria,cristina-santamaria-benezo,F,-69,Open,Junior,3,66.32,130,57.5,145,332.5,70.47,Acta AEP,
+2025-12-06,2025,2025-euskal-herria,cristina-santamaria-menezo,F,-69,Open,Junior,3,66.32,130,57.5,145,332.5,70.47,Acta AEP,
 2025-12-06,2025,2025-euskal-herria,kira-garcia-herrera,F,-63,Open,Junior,4,62,107.5,75,155,337.5,74.61,Acta AEP,
 2025-12-06,2025,2025-euskal-herria,adrian-somalo-caperochipi,M,-93,Open,Open,7,89.88,240,115,230,585,77.82,Acta AEP,
 2025-12-06,2025,2025-euskal-herria,andres-gonzalez-tejedor,M,-83,Open,Junior,9,81.48,220,122.5,230,572.5,79.99,Acta AEP,
@@ -125,7 +125,7 @@ fecha,temporada,competicion_id,atleta_id,sexo,categoria_peso,division,categoria_
 2026-02-22,2026,2026-hirugorri,andreudy-reynoso-oleaga,M,-83,Open,Open,2,81.35,205,120,252.5,577.5,80.76,Acta AEP,
 2026-02-22,2026,2026-hirugorri,cristian-serna-sierra,M,-74,Open,Open,13,73.3,140,80,190,410,60.49,Acta AEP,
 2026-02-22,2026,2026-hirugorri,lukas-garcia-oliva-stohr,M,-83,Open,Open,11,81.1,155,107.5,185,447.5,62.68,Acta AEP,
-2026-03-22,2026,2026-young-ambition-ii,cristina-santamaria-benezo,F,-69,Open,Junior,3,66.96,132.5,60,152.5,345,72.71,Acta AEP,En el acta figura como «Santamaria Menezo».
+2026-03-22,2026,2026-young-ambition-ii,cristina-santamaria-menezo,F,-69,Open,Junior,3,66.96,132.5,60,152.5,345,72.71,Acta AEP,
 2026-03-22,2026,2026-young-ambition-ii,elena-del-pueyo-lopez,F,-52,Open,Open,1,51.96,150,85,165,400,101.07,Acta AEP,
 2026-03-22,2026,2026-young-ambition-ii,laura-cagigas-gomez,F,-52,Open,Open,2,51.6,90,45,117.5,252.5,64.18,Acta AEP,
 2026-03-22,2026,2026-young-ambition-ii,laura-martinez-benavides,F,-57,Open,Open,2,56.78,100,65,120,285,67.05,Acta AEP,

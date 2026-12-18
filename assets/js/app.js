@@ -95,6 +95,26 @@
     if (!m) return y;
     return largo ? `${+d} de ${MESES_L[m - 1]} de ${y}` : `${+d} ${MESES[m - 1]} ${y}`;
   }
+
+  /* Medallas por movimiento (logros tipo «medalla»), agrupadas por atleta y competición */
+  const MOV = [['sentadilla', 'SQ', 'Sentadilla'], ['press banca', 'BP', 'Press banca'], ['peso muerto', 'DL', 'Peso muerto']];
+  const METAL = { Oro: 1, Plata: 2, Bronce: 3 };
+  function gruposMovimiento(d, filtro) {
+    const g = {};
+    d.logros.filter(l => l.tipo === 'medalla' && l.verificado === 'si' && (!filtro || filtro(l))).forEach(l => {
+      const m = /^(Oro|Plata|Bronce) en (sentadilla|press banca|peso muerto)/.exec(l.titulo);
+      if (!m) return;
+      const k = l.atleta_id + '|' + l.competicion_id;
+      (g[k] = g[k] || { f: l.fecha, a: d.A[l.atleta_id], c: d.C[l.competicion_id], cat: (/Categoría ([^.]+)\./.exec(l.detalle) || [])[1] || '', fuente: l.fuente, m: {} }).m[m[2]] = METAL[m[1]];
+    });
+    return Object.values(g).map(x => {
+      const porMetal = [1, 2, 3].map(p => MOV.filter(([n]) => x.m[n] === p).map(([n]) => n)).map((ls, i) => ls.length ? `${['Oro', 'Plata', 'Bronce'][i]} en ${ls.length === 3 ? 'los tres movimientos' : ls.join(' y ')}` : '').filter(Boolean);
+      x.texto = porMetal.map((t, i) => i ? t.charAt(0).toLowerCase() + t.slice(1) : t).join('; ');
+      x.chips = `<span class="chips chips-mov">${MOV.filter(([n]) => x.m[n]).map(([n, l, t]) => `<span class="medalla m${x.m[n]}" title="${['', 'Oro', 'Plata', 'Bronce'][x.m[n]]} en ${n}" aria-label="${['', 'Oro', 'Plata', 'Bronce'][x.m[n]]} en ${n}">${l}</span>`).join('')}</span>`;
+      x.comp = x.c ? x.c.nombre.replace(/^(XIII|XV|44º) /, '') : '';
+      return x;
+    }).sort((a, b) => b.f.localeCompare(a.f));
+  }
   function medalla(r) {
     if (r.pos == null) return `<span class="medalla" title="${esc(r.posicion === 'DQ' ? 'Sin total válido' : r.posicion)}">${esc(r.posicion === 'DQ' ? '—' : r.posicion)}</span>`;
     const cl = r.pos <= 3 ? ` m${r.pos}` : '';
@@ -259,7 +279,7 @@
       ...rs.filter(r => tituloCampeon(r) && r.pos === 1).map(r => [r.fecha, 'Título', `${tituloCampeon(r)}, ${r.categoria_peso} kg`, r.temporada]),
       ...rs.filter(r => r.C.nivel === 'EPF').map(r => [r.fecha, 'Internacional', `${r.pos ? r.pos + '.º' : ''} en el ${r.C.nombre}`, r.temporada]),
       ...d.logros.filter(l => l.atleta_id === id && l.tipo === 'record').map(l => [l.fecha, 'Récord', l.titulo, l.fecha.slice(0, 4)]),
-      ...d.logros.filter(l => l.atleta_id === id && l.tipo === 'medalla' && l.verificado === 'si').map(l => [l.fecha, d.C[l.competicion_id] && d.C[l.competicion_id].nivel === 'EPF' ? 'Internacional' : 'Medalla', l.titulo, l.fecha.slice(0, 4)])
+      ...gruposMovimiento(d, l => l.atleta_id === id).map(x => [x.f, 'Por movimiento', `${x.texto}. ${x.comp}`, `${x.chips} ${x.cat}, ${x.f.slice(0, 4)}${x.fuente ? `, <a href="${esc(x.fuente)}">fuente</a>` : ''}`])
     ].sort((x, y) => y[0].localeCompare(x[0]));
     cont.innerHTML = `
       <header class="cabeza-pagina"><div class="envoltura">
@@ -279,7 +299,7 @@
             <li><span class="marca-tipo">Medallas</span><span>${podios.length ? `<span class="chips">${podios.sort((x, y) => x.pos - y.pos).map(medalla).join('')}</span>` : 'Sin podios todavía'}</span></li>
             ${a.instagram ? `<li><span class="marca-tipo">Instagram</span><a href="https://www.instagram.com/${esc(a.instagram)}/">@${esc(a.instagram)}</a></li>` : ''}
           </ul></div>
-          <div><h3>Logros destacados</h3>${hitos.length ? `<ul class="hitos">${hitos.map(h => `<li><span class="marca-tipo ${h[1] === 'Récord' ? 't-record' : h[1] === 'Internacional' ? 't-internacional' : ''}">${h[1]}</span><span class="que">${esc(h[2])}<span class="donde">${h[3]}</span></span></li>`).join('')}</ul>` : '<p class="secundario">Sus resultados completos están en la tabla de abajo.</p>'}</div>
+          <div><h3>Logros destacados</h3>${hitos.length ? `<ul class="hitos">${hitos.map(h => `<li><span class="marca-tipo ${h[1] === 'Récord' ? 't-record' : h[1] === 'Internacional' ? 't-internacional' : h[1] === 'Por movimiento' ? 't-movimiento' : ''}">${h[1]}</span><span class="que">${esc(h[2])}<span class="donde">${h[3]}</span></span></li>`).join('')}</ul>` : '<p class="secundario">Sus resultados completos están en la tabla de abajo.</p>'}</div>
         </div>
         ${rs.filter(r => r.T).length > 1 ? `<h3 style="margin-top:2.5rem">Evolución del total</h3><div class="evolucion">${grafica(rs.filter(r => r.T).reverse())}</div>` : ''}
       </div></section>
@@ -325,17 +345,17 @@
     const ind = [
       ...R.filter(r => (r.C.nivel === 'AEP-1' || r.C.nivel === 'EPF') && esPodio(r)).map(r => ({ f: r.fecha, t: r.C.nivel === 'EPF' ? 'internacional' : 'nacional', txt: r.pos === 1 && tituloCampeon(r) ? tituloCampeon(r) : `${r.pos}.º en el ${r.C.nombre}`, a: r.A, extra: `${r.categoria_peso} kg, ${kg(r.T)} kg de total` , r })),
       ...logros.filter(l => l.tipo === 'record' && l.verificado === 'si').map(l => ({ f: l.fecha, t: 'record', txt: l.titulo, a: d.A[l.atleta_id], extra: l.detalle, fuente: l.fuente })),
-      ...logros.filter(l => l.tipo === 'medalla' && l.verificado === 'si').map(l => ({ f: l.fecha, t: d.C[l.competicion_id] && d.C[l.competicion_id].nivel === 'EPF' ? 'internacional' : 'nacional', txt: l.titulo, a: d.A[l.atleta_id], extra: l.detalle, fuente: l.fuente })),
+      ...gruposMovimiento(d).map(x => ({ f: x.f, t: 'movimiento', txt: `${x.texto}, ${x.comp}`, a: x.a, extra: x.cat, chips: x.chips })),
       ...R.filter(r => (r.C.nivel === 'AEP-2' || r.C.nivel === 'AEP-3') && r.pos === 1).map(r => ({ f: r.fecha, t: r.C.nivel === 'AEP-2' ? 'regional' : 'iniciacion', txt: `1.º en ${r.categoria_peso} kg, ${r.C.nombre}`, a: r.A, extra: `${kg(r.T)} kg de total`, r }))
     ];
-    const etiqueta = { nacional: 'Nacional', internacional: 'Internacional', record: 'Récord', regional: 'Regional', iniciacion: 'Iniciación', equipo: 'Por clubes' };
+    const etiqueta = { movimiento: 'Por movimiento', nacional: 'Nacional', internacional: 'Internacional', record: 'Récord', regional: 'Regional', iniciacion: 'Iniciación', equipo: 'Por clubes' };
     const col = logros.filter(l => l.tipo === 'equipo' && l.verificado === 'si');
     q('#cronologia').innerHTML = temps.slice().reverse().map(t => {
-      const it = ind.filter(x => x.f.startsWith(t)).sort((a, b) => ['record', 'internacional', 'nacional', 'regional', 'iniciacion'].indexOf(a.t) - ['record', 'internacional', 'nacional', 'regional', 'iniciacion'].indexOf(b.t) || b.f.localeCompare(a.f));
+      const it = ind.filter(x => x.f.startsWith(t)).sort((a, b) => ['record', 'internacional', 'nacional', 'movimiento', 'regional', 'iniciacion'].indexOf(a.t) - ['record', 'internacional', 'nacional', 'movimiento', 'regional', 'iniciacion'].indexOf(b.t) || b.f.localeCompare(a.f));
       const co = col.filter(l => l.fecha.startsWith(t));
       return `<li><h3>${t}</h3>
         <h4 class="secundario" style="margin:.4rem 0">Individuales</h4>
-        <ul class="hitos">${it.map(x => `<li><span class="marca-tipo t-${x.t}">${etiqueta[x.t]}</span><span class="que">${x.a ? `<a href="atleta.html?id=${esc(x.a.id)}">${esc(x.a.nombre)}</a>: ` : ''}${esc(x.txt)}<span class="donde">${esc(x.extra)}${x.r ? `, ${fecha(x.f)}` : ''}</span></span></li>`).join('')}</ul>
+        <ul class="hitos">${it.map(x => `<li><span class="marca-tipo t-${x.t}">${etiqueta[x.t]}</span><span class="que">${x.a ? `<a href="atleta.html?id=${esc(x.a.id)}">${esc(x.a.nombre)}</a>: ` : ''}${esc(x.txt)}<span class="donde">${x.chips || ''}${esc(x.extra)}${x.r ? `, ${fecha(x.f)}` : ''}</span></span></li>`).join('')}</ul>
         ${co.length ? `<h4 class="secundario" style="margin:1.2rem 0 .4rem">Colectivos</h4><ul class="hitos">${co.map(l => `<li><span class="marca-tipo">Por clubes</span><span class="que">${esc(l.titulo)}<span class="donde">${esc(l.detalle)} ${fecha(l.fecha)}${l.fuente ? `, <a href="${esc(l.fuente)}">acta</a>` : ''}</span></span></li>`).join('')}</ul>` : ''}
       </li>`;
     }).join('');

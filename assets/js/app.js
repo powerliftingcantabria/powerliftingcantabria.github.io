@@ -473,17 +473,13 @@
   /* Empieza aquí: marcas mínimas (Guía AEP 2026) y calculadora de puntos IPF GL */
   const MM = {
     F: { pesos: ['-43', '-47', '-52', '-57', '-63', '-69', '-76', '-84', '+84'], filas: [
-      ['Regional (MMR)', [null, 230, 250, 270, 285, 300, 315, 325, 330]],
-      ['Open (MMO)', [null, 250, 290, 315, 335, 350, 365, 375, 380]],
-      ['Nacional sub-junior (MMN)', [180, 200, 225, 245, 260, 285, 300, 310, 320]],
-      ['Nacional junior (MMN)', [220, 260, 300, 335, 370, 385, 390, 390, 390]],
-      ['Nacional máster 1 (MMN)', [null, 160, 180, 195, 210, 220, 240, 250, 260]]] },
+      ['AEP-2', [null, 220, 250, 270, 285, 300, 315, 325, 330]],
+      ['Clasificatorio', [null, 250, 290, 320, 350, 365, 370, 375, 380]],
+      ['Campeonato de España Junior', [200, 240, 270, 300, 330, 355, 370, 375, 380]]] },
     M: { pesos: ['-53', '-59', '-66', '-74', '-83', '-93', '-105', '-120', '+120'], filas: [
-      ['Regional (MMR)', [null, 380, 435, 480, 520, 540, 550, 555, 560]],
-      ['Open (MMO)', [null, 420, 480, 545, 590, 630, 650, 660, 670]],
-      ['Nacional sub-junior (MMN)', [355, 400, 445, 485, 510, 535, 550, 560, 565]],
-      ['Nacional junior (MMN)', [410, 470, 530, 580, 630, 660, 680, 685, 690]],
-      ['Nacional máster 1 (MMN)', [null, 375, 415, 450, 485, 515, 540, 565, 585]]] }
+      ['AEP-2', [null, 380, 435, 480, 520, 540, 550, 555, 560]],
+      ['Clasificatorio', [null, 440, 505, 570, 620, 650, 670, 680, 685]],
+      ['Campeonato de España Junior', [360, 420, 470, 520, 570, 600, 615, 630, 640]]] }
   };
   const GL = {
     M: { classic: { pl: [1199.72839, 1025.18162, 0.00921], bp: [320.98041, 281.40258, 0.01008] },
@@ -520,7 +516,7 @@
       const p = puntosGL(c('sexo').value, c('mod').value, c('prueba').value, peso, total);
       pts.textContent = fmt(p, 2);
       nota.textContent = (!bench && c('mod').value === 'classic')
-        ? (p < 85 ? 'Por debajo de 85 puntos: en un AEP-3 optarías a premio.' : 'Desde 85 puntos ya no se opta a premio en un AEP-3.')
+        ? (p < 80 ? 'Por debajo de 80 puntos: en un AEP-3 optarías a premio (tope 2027).' : 'Desde 80 puntos ya no se opta a premio en un AEP-3 (tope 2027).')
         : '';
     }
     q('#calc').addEventListener('input', calcula);

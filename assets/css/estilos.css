@@ -387,3 +387,4 @@ table.resultados{width:100%;border-collapse:collapse;font-variant-numeric:tabula
   .menu .menu-destacado a[aria-current="page"]{padding-left:1rem}
 }
 .chips-mov{display:inline-flex;gap:.25rem;margin-right:.5rem;vertical-align:middle}.chips-mov .medalla{font-size:.75rem}.marca-tipo.t-movimiento{border-color:var(--oro);color:var(--oro)}
+.marcas-minimas .tabla-desliza+p{margin-top:.8rem}
